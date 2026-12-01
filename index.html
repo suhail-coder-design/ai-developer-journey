@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Developer Progress Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <!-- Page Header -->
+    <header class="header">
+      <h1>My Developer Journey</h1>
+      <p class="subtitle">Learning, building and growing with AI</p>
+    </header>
+
+    <main>
+      <!-- Learning Tracks Section -->
+      <section class="tracks-section" aria-label="Learning Tracks">
+        <div class="cards-grid">
+          <article class="card">
+            <div class="card-header">
+              <h2>Web Development</h2>
+              <span class="progress-text">0%</span>
+            </div>
+            <div class="progress-bar">
+              <div class="progress-fill" style="width: 0%;"></div>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-header">
+              <h2>App Development</h2>
+              <span class="progress-text">0%</span>
+            </div>
+            <div class="progress-bar">
+              <div class="progress-fill" style="width: 0%;"></div>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-header">
+              <h2>AI Automation</h2>
+              <span class="progress-text">0%</span>
+            </div>
+            <div class="progress-bar">
+              <div class="progress-fill" style="width: 0%;"></div>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-header">
+              <h2>Agentic AI</h2>
+              <span class="progress-text">0%</span>
+            </div>
+            <div class="progress-bar">
+              <div class="progress-fill" style="width: 0%;"></div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Today's Goals Section -->
+      <section class="goals-section">
+        <div class="goals-header">
+          <h2>Today's Goals</h2>
+          <p id="goals-status" class="goals-status">0 of 3 completed</p>
+        </div>
+
+        <ul class="goal-list">
+          <li class="goal-item">
+            <label class="goal-label">
+              <input type="checkbox" class="goal-checkbox">
+              <span class="goal-text">Setup my development environment</span>
+            </label>
+          </li>
+
+          <li class="goal-item">
+            <label class="goal-label">
+              <input type="checkbox" class="goal-checkbox">
+              <span class="goal-text">Understand AI coding agents</span>
+            </label>
+          </li>
+
+          <li class="goal-item">
+            <label class="goal-label">
+              <input type="checkbox" class="goal-checkbox">
+              <span class="goal-text">Build my first mini project</span>
+            </label>
+          </li>
+        </ul>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
