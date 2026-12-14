@@ -1,0 +1,855 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#080d1b">
+    <meta name="description" content="Northstar business analytics dashboard preview.">
+    <title>Overview | Northstar</title>
+    <link rel="stylesheet" href="css/style.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#dashboard">Skip to dashboard</a>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Main sidebar">
+        <a class="brand" href="#dashboard" aria-label="Northstar home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 36 36" focusable="false">
+              <path d="M18 4.5 21.3 14.7 31.5 18l-10.2 3.3L18 31.5l-3.3-10.2L4.5 18l10.2-3.3L18 4.5Z" />
+              <circle cx="18" cy="18" r="2.1" />
+            </svg>
+          </span>
+          <span class="brand-copy">
+            <span class="brand-name">northstar<span>.</span></span>
+            <span class="brand-caption">BUSINESS OS</span>
+          </span>
+        </a>
+
+        <div class="workspace-switcher">
+          <span class="workspace-monogram" aria-hidden="true">N</span>
+          <span class="workspace-copy">
+            <span class="workspace-label">WORKSPACE</span>
+            <span class="workspace-name">Northstar Supply</span>
+          </span>
+          <svg class="switcher-chevron" viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+            <path d="m6 8 4 4 4-4" />
+          </svg>
+        </div>
+
+        <nav class="primary-nav" aria-label="Main navigation">
+          <p class="nav-caption">Workspace</p>
+          <a class="nav-link is-active" href="#dashboard" data-view-link="overview" aria-current="page" aria-label="Overview">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <rect x="3.5" y="3.5" width="7" height="7" rx="1.5" />
+              <rect x="13.5" y="3.5" width="7" height="4" rx="1.5" />
+              <rect x="13.5" y="10.5" width="7" height="10" rx="1.5" />
+              <rect x="3.5" y="13.5" width="7" height="7" rx="1.5" />
+            </svg>
+            <span>Overview</span>
+          </a>
+          <a class="nav-link" href="#orders-management" data-view-link="orders" aria-label="Orders">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M5 4.5h14l1 16H4l1-16Z" />
+              <path d="M9 8V6a3 3 0 0 1 6 0v2M8.5 12h7" />
+            </svg>
+            <span>Orders</span>
+            <span class="nav-count" id="orders-nav-count">0</span>
+          </a>
+          <a class="nav-link" href="#customers-management" data-view-link="customers" aria-label="Customers">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <circle cx="9" cy="8" r="3.25" />
+              <path d="M3.5 19v-1.25a5.5 5.5 0 0 1 11 0V19h-11ZM15.5 5.2a3.25 3.25 0 0 1 0 6.3M17 13.5a4.5 4.5 0 0 1 3.5 4.4V19h-3" />
+            </svg>
+            <span>Customers</span>
+          </a>
+          <a class="nav-link" href="#products" aria-label="Products">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="m12 3.5 8 4.25v8.5L12 20.5l-8-4.25v-8.5L12 3.5Z" />
+              <path d="m4.5 7.9 7.5 4 7.5-4M12 12v8" />
+            </svg>
+            <span>Products</span>
+          </a>
+          <a class="nav-link" href="#sales-analytics" aria-label="Analytics">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M4 19.5V12M10 19.5V5M16 19.5v-9M22 19.5H2" />
+              <path d="m3.5 8 5-3 5.5 4 6.5-5" />
+            </svg>
+            <span>Analytics</span>
+          </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+          <a class="nav-link settings-link" href="#activity" aria-label="Activity">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M3 12h3l2-5 4 10 2-5h7" />
+            </svg>
+            <span>Activity</span>
+          </a>
+          <div class="sidebar-profile">
+            <span class="profile-avatar" aria-hidden="true">AM</span>
+            <span class="profile-copy">
+              <span class="profile-name">Alex Morgan</span>
+              <span class="profile-role">Store owner</span>
+            </span>
+            <svg class="profile-more" viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+              <circle cx="4" cy="10" r="1" />
+              <circle cx="10" cy="10" r="1" />
+              <circle cx="16" cy="10" r="1" />
+            </svg>
+          </div>
+        </div>
+      </aside>
+
+      <main class="main-content" id="dashboard">
+        <header class="topbar">
+          <div class="topbar-context">
+            <span class="topbar-kicker" id="current-date"></span>
+            <span class="topbar-title">Workspace <span>/</span> <span class="topbar-view-name" id="topbar-view-name">Overview</span></span>
+          </div>
+          <div class="topbar-actions">
+            <label class="search-box">
+              <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+                <circle cx="8.8" cy="8.8" r="5.8" />
+                <path d="m13.2 13.2 4 4" />
+              </svg>
+              <input type="search" id="global-search" aria-label="Search dashboard" placeholder="Search customers and orders...">
+              <kbd aria-hidden="true">Ctrl K</kbd>
+            </label>
+            <span class="visually-hidden" id="global-search-feedback" role="status" aria-live="polite"></span>
+            <button class="icon-button notification-button" type="button" aria-label="Notifications, 3 unread">
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9ZM10 21h4" />
+              </svg>
+              <span class="notification-dot" aria-hidden="true"></span>
+            </button>
+            <span class="topbar-rule" aria-hidden="true"></span>
+            <span class="topbar-avatar" role="img" aria-label="Signed in as Alex Morgan">AM</span>
+          </div>
+        </header>
+
+        <div class="dashboard-content" id="overview-view">
+          <section class="page-heading" aria-labelledby="page-title">
+            <div>
+              <h1 id="page-title">Welcome back, Alex
+                <svg class="wave-mark" viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+                  <path d="m10 2.5 1.8 5.7 5.7 1.8-5.7 1.8-1.8 5.7-1.8-5.7-5.7-1.8 5.7-1.8L10 2.5Z" />
+                  <circle cx="10" cy="10" r="1.2" />
+                </svg>
+              </h1>
+              <p>Here’s the latest pulse on your business.</p>
+            </div>
+            <label class="date-select" for="overview-date-range">
+              <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+                <rect x="3" y="4.5" width="14" height="12" rx="2" />
+                <path d="M6.5 3v3M13.5 3v3M3 8h14" />
+              </svg>
+              <span class="visually-hidden">Date range</span>
+              <select id="overview-date-range" aria-label="Date range">
+                <option value="today">Today</option>
+                <option value="week">This week</option>
+                <option value="month">This month</option>
+                <option value="3months">Last 3 months</option>
+                <option value="year">This year</option>
+                <option value="all" selected>All time</option>
+              </select>
+              <svg class="select-chevron" viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+                <path d="m6 8 4 4 4-4" />
+              </svg>
+            </label>
+          </section>
+
+          <p class="demo-notice">
+            <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+              <circle cx="10" cy="10" r="7.5" />
+              <path d="M10 9v4M10 6.5h.01" />
+            </svg>
+            Live PostgreSQL customer/order totals · other insights are illustrative
+          </p>
+
+          <section class="metrics-grid" aria-label="Key performance indicators">
+            <article class="metric-card metric-card--blue">
+              <div class="metric-topline">
+                <span class="metric-label">Total revenue</span>
+                <span class="metric-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" focusable="false">
+                    <path d="M12 3.5v17M16.5 7.5c0-1.7-1.8-3-4.5-3s-4.5 1.3-4.5 3 1.3 2.7 4.5 3.5 4.5 1.8 4.5 3.5-1.8 3-4.5 3-4.5-1.3-4.5-3" />
+                  </svg>
+                </span>
+              </div>
+              <p class="metric-value" id="overview-revenue-value">$0.00</p>
+              <div class="metric-foot">
+                <span id="overview-revenue-foot">All time · excludes cancelled</span>
+                <svg class="metric-sparkline" viewBox="0 0 100 36" aria-hidden="true" focusable="false">
+                  <path d="M2 28C12 26 12 19 22 22s11 8 20 1 12-14 21-10 11 12 20 4 10-12 15-11" />
+                </svg>
+              </div>
+            </article>
+
+            <article class="metric-card metric-card--violet">
+              <div class="metric-topline">
+                <span class="metric-label">Total orders</span>
+                <span class="metric-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" focusable="false">
+                    <path d="M5 4.5h14l1 16H4l1-16Z" />
+                    <path d="M9 8V6a3 3 0 0 1 6 0v2" />
+                  </svg>
+                </span>
+              </div>
+              <p class="metric-value" id="overview-orders-value">0</p>
+              <div class="metric-foot">
+                <span id="overview-orders-foot">All time · live orders</span>
+                <svg class="metric-sparkline" viewBox="0 0 100 36" aria-hidden="true" focusable="false">
+                  <path d="M2 26c9 2 13-9 22-6s12 11 20 4 12-12 21-8 12 5 19-1 10-7 14-8" />
+                </svg>
+              </div>
+            </article>
+
+            <article class="metric-card metric-card--cyan">
+              <div class="metric-topline">
+                <span class="metric-label">Total customers</span>
+                <span class="metric-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" focusable="false">
+                    <circle cx="9" cy="8" r="3.25" />
+                    <path d="M3.5 19v-1.25a5.5 5.5 0 0 1 11 0V19h-11ZM15.5 5.2a3.25 3.25 0 0 1 0 6.3M17 13.5a4.5 4.5 0 0 1 3.5 4.4V19h-3" />
+                  </svg>
+                </span>
+              </div>
+              <p class="metric-value" id="overview-customers-value">0</p>
+              <div class="metric-foot">
+                <span id="overview-customers-foot">All time · live customers</span>
+                <svg class="metric-sparkline" viewBox="0 0 100 36" aria-hidden="true" focusable="false">
+                  <path d="M2 29c9-3 13-6 21-4s13 5 21 0 12-8 20-7 13 3 20-4 10-6 14-8" />
+                </svg>
+              </div>
+            </article>
+
+            <article class="metric-card metric-card--indigo">
+              <div class="metric-topline">
+                <span class="metric-label">Conversion rate (sample)</span>
+                <span class="metric-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" focusable="false">
+                    <path d="M5 19 19 5M7 7h.01M17 17h.01" />
+                    <circle cx="7" cy="7" r="2.5" />
+                    <circle cx="17" cy="17" r="2.5" />
+                  </svg>
+                </span>
+              </div>
+              <p class="metric-value">3.24<span>%</span></p>
+              <div class="metric-foot">
+                <span class="metric-change metric-change--down">
+                  <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="m3 5 4 4 3-3 3 5M9.5 11H13V7.5" /></svg>
+                  0.4%
+                </span>
+                <span>vs. last month</span>
+                <svg class="metric-sparkline" viewBox="0 0 100 36" aria-hidden="true" focusable="false">
+                  <path d="M2 8c9 3 13 2 21 6s13-2 21 2 12 7 20 4 13 1 20 6 10 5 14 4" />
+                </svg>
+              </div>
+            </article>
+          </section>
+
+          <div class="analytics-grid">
+            <section class="panel sales-panel" id="sales-analytics" aria-labelledby="sales-title">
+              <div class="panel-heading">
+                <div>
+                  <h2 id="sales-title">Sales analytics</h2>
+                  <p id="sales-subtitle">Illustrative 90-day revenue and order trend</p>
+                </div>
+                <div class="chart-range" role="group" aria-label="Chart range">
+                  <button class="range-option" type="button" data-range="7d" aria-pressed="false">7D</button>
+                  <button class="range-option" type="button" data-range="30d" aria-pressed="false">30D</button>
+                  <button class="range-option is-selected" type="button" data-range="90d" aria-pressed="true">90D</button>
+                  <button class="range-option" type="button" data-range="12m" aria-pressed="false">12M</button>
+                </div>
+              </div>
+              <div class="sales-summary">
+                <div class="sales-total">
+                  <span class="sales-total-label" id="sales-total-label">Illustrative 90-day sales</span>
+                  <strong id="sales-total-value">$48,294</strong>
+                  <span class="sales-change" id="sales-change">
+                    <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="m3 11 4-4 3 3 3-5M9.5 5H13v3.5" /></svg>
+                    <span id="sales-change-text">12.8%</span> <span id="sales-change-period">compared to prior period</span>
+                  </span>
+                </div>
+                <div class="chart-legend">
+                  <span class="legend-item"><span class="legend-swatch legend-swatch--blue"></span>Revenue</span>
+                  <span class="legend-item"><span class="legend-swatch legend-swatch--violet"></span>Orders</span>
+                </div>
+              </div>
+              <div class="sales-chart-wrap">
+                <svg class="sales-chart" viewBox="0 0 900 280" preserveAspectRatio="none" role="img" aria-labelledby="sales-chart-title sales-chart-desc">
+                  <title id="sales-chart-title">Revenue and order volume</title>
+                  <desc id="sales-chart-desc">Illustrative 90-day sales trend. Revenue generally rises through the period, with order volume following a similar pattern.</desc>
+                  <defs>
+                    <linearGradient id="revenue-fill" x1="0" x2="0" y1="0" y2="1">
+                      <stop offset="0" stop-color="#4184ff" stop-opacity=".28" />
+                      <stop offset="1" stop-color="#4184ff" stop-opacity="0" />
+                    </linearGradient>
+                    <linearGradient id="revenue-stroke" x1="0" x2="1" y1="0" y2="0">
+                      <stop offset="0" stop-color="#39d5ff" />
+                      <stop offset=".54" stop-color="#4388ff" />
+                      <stop offset="1" stop-color="#8a6dff" />
+                    </linearGradient>
+                  </defs>
+                  <g class="chart-grid">
+                    <path d="M0 22H900M0 78H900M0 134H900M0 190H900M0 246H900" />
+                    <path class="chart-grid-vertical" d="M0 22V246M180 22V246M360 22V246M540 22V246M720 22V246M900 22V246" />
+                  </g>
+                  <g class="chart-axis-labels" id="sales-axis-labels" aria-hidden="true">
+                    <text x="0" y="270">Mar 01</text>
+                    <text x="174" y="270">Mar 15</text>
+                    <text x="354" y="270">Apr 01</text>
+                    <text x="534" y="270">Apr 15</text>
+                    <text x="714" y="270">May 01</text>
+                    <text x="900" y="270" text-anchor="end">May 30</text>
+                    <text id="sales-yaxis-max" x="0" y="17">$12k</text>
+                    <text x="0" y="241">$0</text>
+                  </g>
+                  <path class="chart-area" id="sales-chart-area" d="M0 208C34 198 47 190 73 196S114 214 145 185 190 162 218 175 260 195 291 165 330 131 363 145 410 177 438 149 479 98 510 118 554 150 583 126 624 79 656 94 699 128 728 97 775 59 802 72 850 50 900 31V246H0Z" />
+                  <path class="chart-line chart-line--revenue" id="sales-chart-revenue" d="M0 208C34 198 47 190 73 196S114 214 145 185 190 162 218 175 260 195 291 165 330 131 363 145 410 177 438 149 479 98 510 118 554 150 583 126 624 79 656 94 699 128 728 97 775 59 802 72 850 50 900 31" />
+                  <path class="chart-line chart-line--orders" id="sales-chart-orders" d="M0 224C36 220 49 207 76 213S116 224 145 208 192 192 218 200 262 214 292 190 330 166 364 179 409 203 438 181 479 145 510 158 553 182 584 163 624 130 656 141 699 166 728 143 774 111 802 122 850 101 900 89" />
+                  <circle class="chart-marker chart-marker--revenue" id="sales-marker-rev-1" cx="510" cy="118" r="5" />
+                  <circle class="chart-marker chart-marker--revenue" id="sales-marker-rev-2" cx="900" cy="31" r="5" />
+                  <circle class="chart-marker chart-marker--orders" id="sales-marker-ord-1" cx="510" cy="158" r="4" />
+                </svg>
+              </div>
+              <div class="chart-footnote">
+                <span><span class="chart-footnote-dot"></span> Daily performance</span>
+                <span>Values shown in USD</span>
+              </div>
+            </section>
+
+            <section class="panel breakdown-panel" aria-labelledby="breakdown-title">
+              <div class="panel-heading">
+                <div>
+                  <h2 id="breakdown-title">Revenue breakdown</h2>
+                  <p>Sales by channel</p>
+                </div>
+                <a class="subtle-link" href="#transactions">Details
+                  <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+                    <path d="M3 8h10M8 3l5 5-5 5" />
+                  </svg>
+                </a>
+              </div>
+              <div class="donut-layout">
+                <div class="donut-visual">
+                  <svg class="donut-chart" viewBox="0 0 140 140" role="img" aria-labelledby="donut-title donut-desc">
+                    <title id="donut-title">Revenue by sales channel</title>
+                    <desc id="donut-desc">Direct sales 44 percent, organic 32 percent, paid 18 percent, and referral 6 percent.</desc>
+                    <circle class="donut-track" cx="70" cy="70" r="48" />
+                    <circle class="donut-segment donut-segment--blue" cx="70" cy="70" r="48" stroke-dasharray="129 302" stroke-dashoffset="0" />
+                    <circle class="donut-segment donut-segment--violet" cx="70" cy="70" r="48" stroke-dasharray="91 302" stroke-dashoffset="-134" />
+                    <circle class="donut-segment donut-segment--cyan" cx="70" cy="70" r="48" stroke-dasharray="51 302" stroke-dashoffset="-230" />
+                    <circle class="donut-segment donut-segment--pink" cx="70" cy="70" r="48" stroke-dasharray="16 302" stroke-dashoffset="-287" />
+                    <text class="donut-total" x="70" y="67">$48.3k</text>
+                    <text class="donut-caption" x="70" y="84">TOTAL SALES</text>
+                  </svg>
+                </div>
+                <ul class="channel-list">
+                  <li>
+                    <span class="channel-name"><span class="channel-dot channel-dot--blue"></span>Direct</span>
+                    <span class="channel-value">$21,250 <span>44%</span></span>
+                  </li>
+                  <li>
+                    <span class="channel-name"><span class="channel-dot channel-dot--violet"></span>Organic</span>
+                    <span class="channel-value">$15,454 <span>32%</span></span>
+                  </li>
+                  <li>
+                    <span class="channel-name"><span class="channel-dot channel-dot--cyan"></span>Paid</span>
+                    <span class="channel-value">$8,693 <span>18%</span></span>
+                  </li>
+                  <li>
+                    <span class="channel-name"><span class="channel-dot channel-dot--pink"></span>Referral</span>
+                    <span class="channel-value">$2,897 <span>6%</span></span>
+                  </li>
+                </ul>
+              </div>
+              <div class="breakdown-footer">
+                <span>Compared to prior 30 days</span>
+                <span class="breakdown-positive">+8.4%</span>
+              </div>
+            </section>
+          </div>
+
+          <div class="lower-grid">
+            <section class="panel transactions-panel" id="transactions" aria-labelledby="transactions-title">
+              <div class="panel-heading">
+                <div>
+                  <h2 id="transactions-title">Recent orders</h2>
+                  <p>Latest orders across your store</p>
+                </div>
+                <a class="subtle-link" href="#orders-management">View all
+                  <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+                    <path d="M3 8h10M8 3l5 5-5 5" />
+                  </svg>
+                </a>
+              </div>
+              <div class="table-scroll" role="region" aria-label="Recent orders, horizontally scrollable table" tabindex="0">
+                <table id="recent-orders-table" class="orders-table recent-orders-table">
+                  <colgroup>
+                    <col class="orders-column orders-column--id">
+                    <col class="orders-column orders-column--customer">
+                    <col class="orders-column orders-column--product">
+                    <col class="orders-column orders-column--date">
+                    <col class="orders-column orders-column--amount">
+                    <col class="orders-column orders-column--status">
+                  </colgroup>
+                  <thead>
+                    <tr>
+                      <th scope="col">Order ID</th>
+                      <th scope="col">Customer name</th>
+                      <th scope="col">Product</th>
+                      <th scope="col">Date</th>
+                      <th scope="col">Amount</th>
+                      <th scope="col">Status</th>
+                    </tr>
+                  </thead>
+                  <tbody id="orders-table-body"></tbody>
+                </table>
+              </div>
+              <div class="table-footer">
+                <span id="orders-count" aria-live="polite">Loading orders…</span>
+                <a href="#orders-management">All transactions
+                  <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+                    <path d="M3 8h10M8 3l5 5-5 5" />
+                  </svg>
+                </a>
+              </div>
+            </section>
+
+            <div class="right-stack">
+              <section class="panel products-panel" id="products" aria-labelledby="products-title">
+                <div class="panel-heading">
+                  <div>
+                    <h2 id="products-title">Top products</h2>
+                    <p>Illustrative product performance</p>
+                  </div>
+                  <a class="compact-link" href="#products" aria-label="View all top products">
+                    <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+                      <path d="M3 8h10M8 3l5 5-5 5" />
+                    </svg>
+                  </a>
+                </div>
+                <ol class="product-list">
+                  <li class="product-row">
+                    <span class="product-thumb product-thumb--sand" aria-hidden="true">
+                      <svg viewBox="0 0 36 36" focusable="false">
+                        <path d="M9 12h18l-2 19H11L9 12Z" />
+                        <path d="M13 12a5 5 0 0 1 10 0M13 18h10" />
+                      </svg>
+                    </span>
+                    <span class="product-info">
+                      <span class="product-name">Everyday Carry Tote</span>
+                      <span class="product-meta">186 sold <span>·</span> $5,580</span>
+                      <progress value="88" max="100" aria-label="Everyday Carry Tote, 88 percent of top seller volume">88%</progress>
+                    </span>
+                    <span class="product-rank">01</span>
+                  </li>
+                  <li class="product-row">
+                    <span class="product-thumb product-thumb--blue" aria-hidden="true">
+                      <svg viewBox="0 0 36 36" focusable="false">
+                        <path d="m8 13 10-5 10 5-2 18H10L8 13Z" />
+                        <path d="M13 14a5 5 0 0 0 10 0M12 20h12" />
+                      </svg>
+                    </span>
+                    <span class="product-info">
+                      <span class="product-name">Field Notes Backpack</span>
+                      <span class="product-meta">124 sold <span>·</span> $4,960</span>
+                      <progress value="72" max="100" aria-label="Field Notes Backpack, 72 percent of top seller volume">72%</progress>
+                    </span>
+                    <span class="product-rank">02</span>
+                  </li>
+                  <li class="product-row">
+                    <span class="product-thumb product-thumb--rose" aria-hidden="true">
+                      <svg viewBox="0 0 36 36" focusable="false">
+                        <path d="M11 13h14l-1 18H12l-1-18Z" />
+                        <path d="M14 13V9a4 4 0 0 1 8 0v4M14 19h8" />
+                      </svg>
+                    </span>
+                    <span class="product-info">
+                      <span class="product-name">Ceramic Travel Mug</span>
+                      <span class="product-meta">98 sold <span>·</span> $2,940</span>
+                      <progress value="56" max="100" aria-label="Ceramic Travel Mug, 56 percent of top seller volume">56%</progress>
+                    </span>
+                    <span class="product-rank">03</span>
+                  </li>
+                </ol>
+              </section>
+
+              <section class="panel activity-panel" id="activity" aria-labelledby="activity-title">
+                <div class="panel-heading">
+                  <div>
+                    <h2 id="activity-title">Business pulse</h2>
+                    <p>Example activity feed</p>
+                  </div>
+                  <span class="sample-indicator">SAMPLE</span>
+                </div>
+                <ul class="activity-list">
+                  <li>
+                    <span class="activity-icon activity-icon--blue" aria-hidden="true">
+                      <svg viewBox="0 0 20 20" focusable="false">
+                        <path d="M4 5h12v11H4zM7 5V3h6v2M7 9h6M7 12h4" />
+                      </svg>
+                    </span>
+                    <span class="activity-copy">
+                      <span><strong>8 new orders</strong> are ready to process</span>
+                      <time datetime="2025-05-30T10:42">14 min ago</time>
+                    </span>
+                  </li>
+                  <li>
+                    <span class="activity-icon activity-icon--violet" aria-hidden="true">
+                      <svg viewBox="0 0 20 20" focusable="false">
+                        <circle cx="8" cy="7" r="3" />
+                        <path d="M2.5 16v-1a5.5 5.5 0 0 1 11 0v1M14 6h4M16 4v4" />
+                      </svg>
+                    </span>
+                    <span class="activity-copy">
+                      <span><strong>18 customers</strong> returned this week</span>
+                      <time datetime="2025-05-30T09:12">1 hr ago</time>
+                    </span>
+                  </li>
+                  <li>
+                    <span class="activity-icon activity-icon--cyan" aria-hidden="true">
+                      <svg viewBox="0 0 20 20" focusable="false">
+                        <path d="M3 6h14v10H3zM3 9h14M6 13h3" />
+                      </svg>
+                    </span>
+                    <span class="activity-copy">
+                      <span><strong>Next payout</strong> is scheduled for Friday</span>
+                      <time datetime="2025-05-30T08:30">2 hrs ago</time>
+                    </span>
+                  </li>
+                </ul>
+              </section>
+            </div>
+          </div>
+
+          <footer class="page-footer">
+            <span>Northstar analytics</span>
+            <span>Live PostgreSQL counts · Illustrative trends, products, and activity</span>
+          </footer>
+        </div>
+
+        <div class="dashboard-content orders-management-view" id="orders-management" hidden>
+          <section class="page-heading" aria-labelledby="orders-management-title">
+            <div>
+              <h1 id="orders-management-title">Orders</h1>
+              <p>Review every order and keep its status up to date.</p>
+            </div>
+          </section>
+
+          <section class="panel orders-management-panel" aria-labelledby="all-orders-title">
+            <div class="orders-toolbar">
+              <label class="orders-control orders-search-control" for="orders-search">
+                <span>Search orders</span>
+                <span class="orders-input-wrap">
+                  <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+                    <circle cx="8.8" cy="8.8" r="5.8" />
+                    <path d="m13.2 13.2 4 4" />
+                  </svg>
+                  <input id="orders-search" type="search" placeholder="Order ID, customer, or product" autocomplete="off">
+                </span>
+              </label>
+              <label class="orders-control orders-filter-control" for="orders-status-filter">
+                <span>Filter by status</span>
+                <select id="orders-status-filter">
+                  <option value="all">All Statuses</option>
+                  <option value="Pending">Pending</option>
+                  <option value="Processing">Processing</option>
+                  <option value="Shipped">Shipped</option>
+                  <option value="Delivered">Delivered</option>
+                  <option value="Cancelled">Cancelled</option>
+                </select>
+              </label>
+              <button class="add-customer-button add-order-button" id="add-order-button" type="button">
+                <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+                  <path d="M10 4v12M4 10h12" />
+                </svg>
+                <span>Add order</span>
+              </button>
+            </div>
+
+            <div class="orders-heading-row">
+              <div>
+                <h2 id="all-orders-title">All orders</h2>
+                <p>Select a status to save it to PostgreSQL.</p>
+              </div>
+              <span class="orders-result-count" id="management-orders-count" aria-live="polite"></span>
+            </div>
+
+            <div class="table-scroll orders-management-scroll" role="region" aria-label="All orders, horizontally scrollable table" tabindex="0">
+              <table class="orders-table orders-management-table">
+                <colgroup>
+                  <col class="orders-column orders-column--id">
+                  <col class="orders-column orders-column--customer">
+                  <col class="orders-column orders-column--product">
+                  <col class="orders-column orders-column--date">
+                  <col class="orders-column orders-column--amount">
+                  <col class="orders-column orders-column--status">
+                </colgroup>
+                <thead>
+                  <tr>
+                    <th scope="col">Order ID</th>
+                    <th scope="col">Customer</th>
+                    <th scope="col">Product</th>
+                    <th scope="col">Date</th>
+                    <th scope="col">Amount</th>
+                    <th scope="col">Status</th>
+                  </tr>
+                </thead>
+                <tbody id="management-orders-table-body"></tbody>
+              </table>
+            </div>
+            <p class="orders-feedback" id="orders-feedback" role="status" aria-live="polite"></p>
+          </section>
+          <footer class="page-footer">
+            <span>Northstar analytics</span>
+            <span>Live orders · PostgreSQL</span>
+          </footer>
+        </div>
+
+        <div class="dashboard-content customers-management-view" id="customers-management" hidden>
+          <section class="page-heading" aria-labelledby="customers-management-title">
+            <div>
+              <h1 id="customers-management-title">Customers</h1>
+              <p>Get to know the people behind every order.</p>
+            </div>
+          </section>
+
+          <div id="customers-list-view">
+            <section class="panel customers-management-panel" aria-labelledby="all-customers-title">
+              <div class="customers-toolbar">
+                <label class="orders-control customers-search-control" for="customers-search">
+                  <span>Search customers</span>
+                  <span class="orders-input-wrap">
+                    <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+                      <circle cx="8.8" cy="8.8" r="5.8" />
+                      <path d="m13.2 13.2 4 4" />
+                    </svg>
+                    <input id="customers-search" type="search" placeholder="Name, email, or customer ID" autocomplete="off">
+                  </span>
+                </label>
+                <button class="add-customer-button" id="add-customer-button" type="button">
+                  <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+                    <path d="M10 4v12M4 10h12" />
+                  </svg>
+                  <span>Add customer</span>
+                </button>
+              </div>
+              <p class="customer-action-feedback" id="customer-action-feedback" role="status" aria-live="polite"></p>
+
+              <div class="orders-heading-row">
+                <div>
+                  <h2 id="all-customers-title">All customers</h2>
+                  <p>Order value excludes cancelled orders.</p>
+                </div>
+                <span class="orders-result-count" id="customers-result-count" aria-live="polite"></span>
+              </div>
+
+              <div class="table-scroll customers-management-scroll" role="region" aria-label="Customers, horizontally scrollable table" tabindex="0">
+                <table class="orders-table customers-management-table">
+                  <colgroup>
+                    <col class="customers-column customers-column--id">
+                    <col class="customers-column customers-column--name">
+                    <col class="customers-column customers-column--email">
+                    <col class="customers-column customers-column--orders">
+                    <col class="customers-column customers-column--value">
+                    <col class="customers-column customers-column--action">
+                  </colgroup>
+                  <thead>
+                    <tr>
+                      <th scope="col">Customer ID</th>
+                      <th scope="col">Name</th>
+                      <th scope="col">Email</th>
+                      <th scope="col">Total Orders</th>
+                      <th scope="col">Order Value</th>
+                      <th scope="col">Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="customers-table-body"></tbody>
+                </table>
+              </div>
+            </section>
+          </div>
+
+          <section id="customer-orders-detail" hidden aria-labelledby="customer-orders-title">
+            <div class="customer-detail-heading">
+              <button class="customer-back-button" id="back-to-customers" type="button">
+                <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+                  <path d="M15.5 10H4.5M9 4.5 3.5 10 9 15.5" />
+                </svg>
+                <span>All customers</span>
+              </button>
+              <div>
+                <h2 id="customer-orders-title" tabindex="-1">Orders for customer</h2>
+                <p id="customer-orders-summary"></p>
+              </div>
+            </div>
+
+            <section class="panel customers-management-panel customer-detail-panel" aria-labelledby="customer-order-history-title">
+              <div class="orders-heading-row">
+                <div>
+                  <h3 id="customer-order-history-title">Order history</h3>
+                  <p>Current order status and value.</p>
+                </div>
+                <span class="orders-result-count" id="customer-orders-count" aria-live="polite"></span>
+              </div>
+
+              <div class="table-scroll customer-orders-scroll" role="region" aria-label="Customer orders, horizontally scrollable table" tabindex="0">
+                <table class="orders-table customer-orders-table">
+                  <colgroup>
+                    <col class="customer-order-column customer-order-column--id">
+                    <col class="customer-order-column customer-order-column--product">
+                    <col class="customer-order-column customer-order-column--date">
+                    <col class="customer-order-column customer-order-column--amount">
+                    <col class="customer-order-column customer-order-column--status">
+                  </colgroup>
+                  <thead>
+                    <tr>
+                      <th scope="col">Order ID</th>
+                      <th scope="col">Product</th>
+                      <th scope="col">Date</th>
+                      <th scope="col">Amount</th>
+                      <th scope="col">Status</th>
+                    </tr>
+                  </thead>
+                  <tbody id="customer-orders-table-body"></tbody>
+                </table>
+              </div>
+            </section>
+          </section>
+
+          <footer class="page-footer">
+            <span>Northstar analytics</span>
+            <span>Live customers and order history · PostgreSQL</span>
+          </footer>
+        </div>
+      </main>
+    </div>
+    <dialog class="customer-dialog" id="add-customer-dialog" aria-labelledby="add-customer-title" aria-describedby="add-customer-description">
+      <div class="customer-dialog-content">
+        <div class="customer-dialog-heading">
+          <div>
+            <h2 id="add-customer-title">Add customer</h2>
+            <p id="add-customer-description">Add a person to your customer directory.</p>
+          </div>
+          <button class="customer-dialog-close" id="close-add-customer" type="button" aria-label="Close dialog">
+            <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+              <path d="m5 5 10 10M15 5 5 15" />
+            </svg>
+          </button>
+        </div>
+        <form class="customer-form" id="add-customer-form" novalidate>
+          <label class="customer-form-field" for="new-customer-name">
+            <span id="customer-name-label">Name</span>
+            <input id="new-customer-name" name="name" type="text" autocomplete="name" aria-describedby="add-customer-feedback" maxlength="100" required>
+          </label>
+          <label class="customer-form-field" for="new-customer-email">
+            <span id="customer-email-label">Email</span>
+            <input id="new-customer-email" name="email" type="email" autocomplete="email" aria-describedby="add-customer-feedback" maxlength="150" required>
+          </label>
+          <p class="customer-form-feedback" id="add-customer-feedback" role="alert" aria-live="assertive"></p>
+          <div class="customer-form-actions">
+            <button class="customer-secondary-button" id="cancel-add-customer" type="button">Cancel</button>
+            <button class="customer-submit-button" id="submit-add-customer" type="submit">Add customer</button>
+          </div>
+        </form>
+      </div>
+    </dialog>
+    <dialog class="customer-dialog" id="delete-customer-dialog" aria-labelledby="delete-customer-title" aria-describedby="delete-customer-description">
+      <div class="customer-dialog-content">
+        <div class="customer-dialog-heading">
+          <div>
+            <h2 id="delete-customer-title">Delete customer?</h2>
+            <p id="delete-customer-description">Are you sure you want to delete <strong id="delete-customer-name"></strong>? This action cannot be undone.</p>
+          </div>
+          <button class="customer-dialog-close" id="close-delete-customer" type="button" aria-label="Close dialog">
+            <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+              <path d="m5 5 10 10M15 5 5 15" />
+            </svg>
+          </button>
+        </div>
+        <p class="customer-form-feedback" id="delete-customer-feedback" role="alert" aria-live="assertive"></p>
+        <div class="customer-form-actions">
+          <button class="customer-secondary-button" id="cancel-delete-customer" type="button">Cancel</button>
+          <button class="customer-delete-confirm-button" id="confirm-delete-customer" type="button">Delete customer</button>
+        </div>
+      </div>
+    </dialog>
+    <dialog class="customer-dialog" id="add-order-dialog" aria-labelledby="add-order-title" aria-describedby="add-order-description">
+      <div class="customer-dialog-content">
+        <div class="customer-dialog-heading">
+          <div>
+            <h2 id="add-order-title">Add order</h2>
+            <p id="add-order-description">Create a new order for an existing customer.</p>
+          </div>
+          <button class="customer-dialog-close" id="close-add-order" type="button" aria-label="Close dialog">
+            <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+              <path d="m5 5 10 10M15 5 5 15" />
+            </svg>
+          </button>
+        </div>
+        <form class="customer-form" id="add-order-form" novalidate>
+          <div class="customer-form-field order-customer-field">
+            <span>Customer</span>
+            <div class="customer-selector" id="new-order-customer-selector">
+              <div class="customer-selector-control">
+                <input
+                  id="new-order-customer"
+                  name="customerSearch"
+                  type="search"
+                  placeholder="Search name, customer ID, or email"
+                  autocomplete="off"
+                  role="combobox"
+                  aria-autocomplete="list"
+                  aria-expanded="false"
+                  aria-controls="new-order-customer-results"
+                  aria-describedby="add-order-feedback"
+                  required
+                >
+                <button class="customer-selector-clear" id="clear-new-order-customer" type="button" aria-label="Clear selected customer" hidden>
+                  <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+                    <path d="m5 5 10 10M15 5 5 15" />
+                  </svg>
+                </button>
+              </div>
+              <div class="customer-selector-selected" id="new-order-customer-selected" hidden></div>
+              <ul class="customer-selector-results" id="new-order-customer-results" role="listbox" hidden></ul>
+              <input id="new-order-customer-id" name="customerId" type="hidden">
+            </div>
+          </div>
+          <label class="customer-form-field" for="new-order-product">
+            <span>Product</span>
+            <input id="new-order-product" name="product" type="text" placeholder="e.g. Everyday Carry Tote" aria-describedby="add-order-feedback" maxlength="150" required>
+          </label>
+          <div class="customer-form-row">
+            <label class="customer-form-field" for="new-order-amount">
+              <span>Amount (USD)</span>
+              <input id="new-order-amount" name="amount" type="number" min="0.01" step="0.01" placeholder="0.00" aria-describedby="add-order-feedback" required>
+            </label>
+            <label class="customer-form-field" for="new-order-date">
+              <span>Order date</span>
+              <input id="new-order-date" name="date" type="date" aria-describedby="add-order-feedback" required>
+            </label>
+          </div>
+          <label class="customer-form-field" for="new-order-status">
+            <span>Status</span>
+            <select id="new-order-status" name="status" aria-describedby="add-order-feedback" required>
+              <option value="Pending" selected>Pending</option>
+              <option value="Processing">Processing</option>
+              <option value="Shipped">Shipped</option>
+              <option value="Delivered">Delivered</option>
+              <option value="Cancelled">Cancelled</option>
+            </select>
+          </label>
+          <p class="customer-form-feedback" id="add-order-feedback" role="alert" aria-live="assertive"></p>
+          <div class="customer-form-actions">
+            <button class="customer-secondary-button" id="cancel-add-order" type="button">Cancel</button>
+            <button class="customer-submit-button" id="submit-add-order" type="submit">Add order</button>
+          </div>
+        </form>
+      </div>
+    </dialog>
+    <script type="module" src="js/main.js"></script>
+  </body>
+</html>
