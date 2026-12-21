@@ -21,6 +21,10 @@ app.get("/index.html", (req, res) => {
   res.sendFile(path.join(projectRoot, "index.html"));
 });
 
-app.listen(PORT, HOST, () => {
-  console.log(`Smart Business Dashboard API is running at http://${HOST}:${PORT}`);
-});
+if (require.main === module) {
+  app.listen(PORT, HOST, () => {
+    console.log(`Smart Business Dashboard API is running at http://${HOST}:${PORT}`);
+  });
+}
+
+module.exports = app;
