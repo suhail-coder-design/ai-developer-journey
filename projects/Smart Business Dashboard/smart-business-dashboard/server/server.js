@@ -3,8 +3,8 @@ const path = require("path");
 const apiRoutes = require("./routes");
 
 const app = express();
-const PORT = 5000;
-const HOST = "127.0.0.1";
+const PORT = process.env.PORT || 5000;
+const HOST = process.env.NODE_ENV === "production" ? "0.0.0.0" : "127.0.0.1";
 const projectRoot = path.join(__dirname, "..");
 
 app.use(express.json());

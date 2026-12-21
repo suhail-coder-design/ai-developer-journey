@@ -3,6 +3,21 @@ const { randomBytes } = require("crypto");
 const pool = require("./db");
 
 const router = express.Router();
+router.use((request, response, next) => {
+  const isMutatingMethod = ["POST", "PUT", "PATCH", "DELETE"].includes(
+    request.method
+  );
+
+  if (process.env.NODE_ENV === "production" && isMutatingMethod) {
+    return response.status(403).json({
+      success: false,
+      message: "This public demo is read-only."
+    });
+  }
+
+  return next();
+});
+
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const ORDER_STATUSES = new Set([
   "Pending",

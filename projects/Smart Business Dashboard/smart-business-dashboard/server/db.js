@@ -27,7 +27,8 @@ const pool = new Pool({
   port,
   database: process.env.PGDATABASE || "smart_business_dashboard",
   user: process.env.PGUSER,
-  password: process.env.PGPASSWORD
+  password: process.env.PGPASSWORD,
+  ssl: process.env.NODE_ENV === "production" ? { rejectUnauthorized: true } : undefined
 });
 
 module.exports = pool;
